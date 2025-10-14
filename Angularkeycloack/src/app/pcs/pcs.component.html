@@ -1,0 +1,35 @@
+<div class="container">
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Liste de Pcs</th>
+                    </tr>
+                </thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Nom</th>
+                    <th>Processeur</th>
+                    <th>RAM (Go)</th>
+                    <th>Disque Dur (Go)</th>
+                    <th>Prix (Dt)</th>
+                </tr>
+
+                @for (pc of pcs; track pc)
+                {
+                <tbody>
+                    <tr>
+                        <td>{{ pc.idPc }}</td>
+                        <td>{{ pc.nomPc }}</td>
+                        <td>{{ pc.processeur }}</td>
+                        <td>{{ pc.ram }}</td>
+                        <td>{{ pc.disqueDur }}</td>
+                        <td>{{ pc.prixPc }}</td>
+                    </tr>
+                </tbody>
+                }
+            </table>
+        </div>
+    </div>
+</div>
