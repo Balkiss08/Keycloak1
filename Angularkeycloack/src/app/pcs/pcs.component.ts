@@ -1,32 +1,32 @@
 import { Component, OnInit } from '@angular/core';
 import { Pc } from '../model/pc.model';
-import { PcService } from '../services/pc.service';
 import { CommonModule } from '@angular/common';
+import { PcService } from '../services/pc.service';
 
 @Component({
-  selector: 'app-produits',
+  selector: 'app-pcs',
   imports: [CommonModule],
-  templateUrl: './produits.component.html',
-  styleUrl: './produits.component.css'
+  templateUrl: './pcs.component.html',
+  styleUrl: './pcs.component.css'
 })
-export class ProduitsComponent implements OnInit {
+export class PcsComponent implements OnInit {
 
-  produits!: Produit[]; //un tableau de Produit
+  pcs!: Pc[];
 
-  constructor(private produitService: ProduitService) {
+  constructor(private pcService: PcService) {
 
   }
 
 
   ngOnInit(): void {
 
-    this.chargerProduits();
+    this.chargerPcs();
   }
 
-  chargerProduits() {
-    this.produitService.listeProduit().subscribe(prods => {
-      console.log(prods);
-      this.produits = prods;
+  chargerPcs() {
+    this.pcService.listePc().subscribe(pccs => {
+      console.log(pccs);
+      this.pcs = pccs;
     });
   }
 

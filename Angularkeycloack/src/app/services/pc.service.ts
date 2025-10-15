@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Produit } from '../model/pc.model';
+import { Pc } from '../model/pc.model';
 import { Observable } from 'rxjs';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
@@ -12,20 +12,19 @@ const httpOptions = {
 @Injectable({
   providedIn: 'root'
 })
-export class ProduitService {
-  apiURL: string = 'http://localhost:8080/produits/api/all';
+export class PcService {
+  apiURL: string = 'http://localhost:8091/pcs/api/pcs/all';
 
 
-  produits!: Produit[]; //un tableau de produits
-  //categories : Categorie[];
+  pcs!: Pc[];
 
 
   constructor(private http: HttpClient) {
 
   }
 
-  listeProduit(): Observable<Produit[]> {
-    return this.http.get<Produit[]>(this.apiURL);
+  listePc(): Observable<Pc[]> {
+    return this.http.get<Pc[]>(this.apiURL);
   }
 
 

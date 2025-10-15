@@ -8,8 +8,8 @@ import { provideKeycloakAngular } from './keycloak.config';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideKeycloakAngular(),
-    provideZoneChangeDetection({ eventCoalescing: true }), 
+    provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideHttpClient(withInterceptors([includeBearerTokenInterceptor])),
-]
+  ]
 };

@@ -15,7 +15,7 @@ const isAccessAllowed = async (
 ): Promise<boolean | UrlTree> => {
   const { authenticated, grantedRoles } = authData;
 
- 
+
   const requiredRole = route.data['role'];
 
 
@@ -25,11 +25,10 @@ const isAccessAllowed = async (
 
   const hasRequiredRole = (role: string): boolean =>
 
-      Object.values(grantedRoles.realmRoles).some((roles) => roles.includes(role));
-   // Object.values(grantedRoles.resourceRoles).some((roles) => roles.includes(role));
- 
-  
- 
+   // Object.values(grantedRoles.realmRoles).some((roles) => roles.includes(role));
+  Object.values(grantedRoles.resourceRoles).some((roles) => roles.includes(role));
+  //console.log("Resources Roles :" + grantedRoles.resourceRoles["pc-app"]);
+
   if (authenticated && hasRequiredRole(requiredRole)) {
     return true;
   }

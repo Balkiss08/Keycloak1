@@ -9,24 +9,24 @@ import {
 } from 'keycloak-angular';
 
 const localhostCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
-  urlPattern: /^(http:\/\/localhost:8080)(\/.*)?$/i
+  urlPattern: /^(http:\/\/localhost:8091)(\/.*)?$/i
 });
 
 export const provideKeycloakAngular = () =>
   provideKeycloak({
     config: {
-        url: 'http://localhost:8090',
-        realm: 'nadhem-realm',
-        clientId: 'prod-app'
+      url: 'http://localhost:8090',
+      realm: 'balkiss-realm',
+      clientId: 'pc-app'
     },
     initOptions: {
-       
-         //onLoad: 'login-required', //'check-sso',
-              
+
+      //onLoad: 'login-required', //'check-sso',
+
       onLoad: 'check-sso',
       silentCheckSsoRedirectUri: window.location.origin + '/silent-check-sso.html',
       redirectUri: window.location.origin + '/'
-      
+
     },
     features: [
       withAutoRefreshToken({
